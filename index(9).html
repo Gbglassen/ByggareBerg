@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ditt Byggföretag</title>
+
+    <style>
+        :root {
+            --primary: #1f2937;
+            --accent: #f59e0b;
+            --bg: #f9fafb;
+            --text: #111827;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #374151);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            display: none;
+            margin-bottom: 60px;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 500px;
+        }
+
+        input, textarea {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #tack {
+            text-align: center;
+            background: #f3f4f6;
+            padding: 60px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://via.placeholder.com/300x80?text=Byggf%C3%B6retag" alt="logo" style="max-width:100%;height:auto;">
+    <p>Vi bygger hållbara och moderna lösningar för framtiden</p>
+    <a href="#kontakt" class="hero-btn" onclick="navigate('kontakt')">Kontakta oss</a>
+</header>
+
+<nav>
+    <a onclick="navigate('om')">Om oss</a>
+    <a onclick="navigate('tjanster')">Tjänster</a>
+    <a onclick="navigate('kontakt')">Kontakt</a>
+</nav>
+
+<div class="container">
+
+    <section id="om">
+        <h2>Om oss</h2>
+        <p>Vi är ett modernt byggföretag med fokus på kvalitet, trygghet och hållbara bygglösningar.</p>
+    </section>
+
+    <section id="tjanster">
+        <h2>Våra tjänster</h2>
+        <div class="services">
+            <div class="card">
+                <h3>Nybyggnation</h3>
+                <p>Moderna och energieffektiva hus från grunden.</p>
+            </div>
+            <div class="card">
+                <h3>Renovering</h3>
+                <p>Vi förvandlar gamla utrymmen till nya hem.</p>
+            </div>
+            <div class="card">
+                <h3>Snickeri</h3>
+                <p>Skräddarsydda träarbeten.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt">
+        <h2>Kontakt</h2>
+        <p>Skicka ett meddelande så hör vi av oss!</p>
+
+        <form action="https://formsubmit.co/info@dittbyggforetag.se" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="#tack">
+
+            <input type="text" name="name" placeholder="Ditt namn" required>
+            <input type="email" name="email" placeholder="Din e-post" required>
+            <textarea name="message" placeholder="Ditt meddelande" rows="6" required></textarea>
+
+            <button type="submit">Skicka</button>
+        </form>
+
+        <p style="margin-top:20px;"><strong>Telefon:</strong> 070-123 45 67</p>
+    </section>
+
+    <section id="tack">
+        <h2>Tack för ditt meddelande!</h2>
+        <p>Vi återkommer så snart som möjligt.</p>
+        <a href="#" onclick="navigate('om')" class="hero-btn">Till startsidan</a>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Ditt Byggföretag</p>
+</footer>
+
+<script>
+function navigate(page) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(s => s.classList.remove('active'));
+
+    const target = document.getElementById(page);
+    if (target) target.classList.add('active');
+}
+
+window.addEventListener('load', () => navigate('om'));
+window.addEventListener('hashchange', () => {
+    const hash = location.hash.replace('#','');
+    if (hash) navigate(hash);
+});
+</script>
+
+</body>
+</html>
